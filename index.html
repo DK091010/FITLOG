@@ -53,7 +53,7 @@
     </div>
     <div class="flex items-center gap-2">
       <input type="date" id="globalDatePicker" class="bg-slate-800 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 border border-slate-700 focus:outline-none focus:border-sky-400" />
-      <button onclick="openSettingsModal()" class="p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 active:scale-95" aria-label="設定">
+      <button type="button" onclick="openSettingsModal()" class="p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 active:scale-95" aria-label="設定">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
     </div>
@@ -82,27 +82,21 @@
 
         <div class="grid grid-cols-3 gap-2.5">
           <div class="bg-slate-900/80 rounded-xl p-2.5 border border-slate-700/50">
-            <div class="flex justify-between text-[11px] mb-1">
-              <span class="font-bold text-sky-400">P タンパク質</span>
-            </div>
+            <div class="text-[11px] font-bold text-sky-400 mb-1">P タンパク質</div>
             <div class="text-sm font-extrabold text-white"><span id="homeP">0</span><span class="text-[10px] text-slate-400 font-normal"> / <span id="targetP">180</span>g</span></div>
             <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
               <div id="barP" class="h-full bg-sky-400 rounded-full" style="width: 0%"></div>
             </div>
           </div>
           <div class="bg-slate-900/80 rounded-xl p-2.5 border border-slate-700/50">
-            <div class="flex justify-between text-[11px] mb-1">
-              <span class="font-bold text-amber-400">F 脂質</span>
-            </div>
+            <div class="text-[11px] font-bold text-amber-400 mb-1">F 脂質</div>
             <div class="text-sm font-extrabold text-white"><span id="homeF">0</span><span class="text-[10px] text-slate-400 font-normal"> / <span id="targetF">60</span>g</span></div>
             <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
               <div id="barF" class="h-full bg-amber-400 rounded-full" style="width: 0%"></div>
             </div>
           </div>
           <div class="bg-slate-900/80 rounded-xl p-2.5 border border-slate-700/50">
-            <div class="flex justify-between text-[11px] mb-1">
-              <span class="font-bold text-emerald-400">C 炭水化物</span>
-            </div>
+            <div class="text-[11px] font-bold text-emerald-400 mb-1">C 炭水化物</div>
             <div class="text-sm font-extrabold text-white"><span id="homeC">0</span><span class="text-[10px] text-slate-400 font-normal"> / <span id="targetC">285</span>g</span></div>
             <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
               <div id="barC" class="h-full bg-emerald-400 rounded-full" style="width: 0%"></div>
@@ -126,7 +120,7 @@
             <input type="number" step="0.1" id="inputBodyFat" placeholder="例: 14.5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-base font-bold text-white focus:outline-none focus:border-sky-400" />
           </div>
         </div>
-        <button onclick="saveWeight()" class="w-full bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm py-2.5 rounded-xl transition">
+        <button type="button" onclick="saveWeight()" class="w-full bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm py-2.5 rounded-xl transition">
           体重を記録する
         </button>
 
@@ -144,11 +138,9 @@
       <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 shadow-lg">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-bold text-slate-400">今日のトレーニング</span>
-          <button onclick="switchTab('workout')" class="text-xs font-bold text-sky-400">+ 記録する</button>
+          <button type="button" onclick="switchTab('workout')" class="text-xs font-bold text-sky-400">+ 記録する</button>
         </div>
-        <div id="homeWorkoutSummary" class="text-sm text-slate-300">
-          記録はまだありません
-        </div>
+        <div id="homeWorkoutSummary" class="text-sm text-slate-300">記録はまだありません</div>
       </div>
     </section>
 
@@ -156,9 +148,9 @@
     <section id="tab-calendar" class="hidden space-y-4">
       <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 shadow-lg">
         <div class="flex items-center justify-between mb-4">
-          <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 active:scale-95">◀</button>
-          <h2 id="calendarMonthTitle" class="text-base font-extrabold text-white">2026年 12月</h2>
-          <button onclick="changeCalendarMonth(1)" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 active:scale-95">▶</button>
+          <button type="button" onclick="changeCalendarMonth(-1)" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 active:scale-95">◀</button>
+          <h2 id="calendarMonthTitle" class="text-base font-extrabold text-white"></h2>
+          <button type="button" onclick="changeCalendarMonth(1)" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 active:scale-95">▶</button>
         </div>
 
         <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400 mb-1.5">
@@ -174,8 +166,8 @@
         <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
 
         <div class="flex items-center justify-center gap-4 mt-3 pt-2.5 border-t border-slate-700/60 text-[10px] text-slate-400">
-          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>カロリー目標内</span>
-          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>カロリー超過</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>目標内</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>超過</span>
           <span class="flex items-center gap-1"><span class="px-1 rounded bg-sky-500/30 text-sky-300 font-bold">部</span>筋トレ実施</span>
         </div>
       </div>
@@ -185,17 +177,13 @@
           <h3 id="calDetailDate" class="text-sm font-extrabold text-sky-400">選択日の記録</h3>
           <span id="calDetailWeight" class="text-xs font-bold text-slate-300">体重: -- kg</span>
         </div>
-        <div id="calDetailPfc" class="bg-slate-900/80 rounded-xl p-3 text-xs text-slate-300">
-          食事記録なし
-        </div>
-        <div id="calDetailWorkout" class="bg-slate-900/80 rounded-xl p-3 text-xs text-slate-300 space-y-1">
-          筋トレ記録なし
-        </div>
+        <div id="calDetailPfc" class="bg-slate-900/80 rounded-xl p-3 text-xs text-slate-300">食事記録なし</div>
+        <div id="calDetailWorkout" class="bg-slate-900/80 rounded-xl p-3 text-xs text-slate-300 space-y-1">筋トレ記録なし</div>
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button onclick="jumpToDateAndTab('workout')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs py-2.5 rounded-xl">
+          <button type="button" onclick="switchTab('workout')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs py-2.5 rounded-xl">
             この日の筋トレを編集
           </button>
-          <button onclick="jumpToDateAndTab('meal')" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl">
+          <button type="button" onclick="switchTab('meal')" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl">
             この日の食事を編集
           </button>
         </div>
@@ -236,7 +224,7 @@
 
         <input type="text" id="inputWorkoutMemo" placeholder="メモ（任意：フォーム意識、RPEなど）" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
 
-        <button onclick="addWorkoutSet()" class="w-full bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm py-2.5 rounded-xl transition">
+        <button type="button" onclick="addWorkoutSet()" class="w-full bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm py-2.5 rounded-xl transition">
           + トレーニングを追加
         </button>
       </div>
@@ -250,10 +238,10 @@
     <!-- ==================== 4. 食事タブ ==================== -->
     <section id="tab-meal" class="hidden space-y-4">
       <div class="grid grid-cols-2 bg-slate-800 p-1 rounded-xl border border-slate-700">
-        <button id="subTabMealLog" onclick="switchMealSubTab('log')" class="py-2 text-xs font-extrabold rounded-lg bg-sky-500 text-slate-950 transition">
+        <button type="button" id="subTabMealLog" onclick="switchMealSubTab('log')" class="py-2 text-xs font-extrabold rounded-lg bg-sky-500 text-slate-950 transition">
           今日の食事記録
         </button>
-        <button id="subTabFoodDB" onclick="switchMealSubTab('db')" class="py-2 text-xs font-extrabold rounded-lg text-slate-300 transition">
+        <button type="button" id="subTabFoodDB" onclick="switchMealSubTab('db')" class="py-2 text-xs font-extrabold rounded-lg text-slate-300 transition">
           マイ食材リスト
         </button>
       </div>
@@ -270,7 +258,6 @@
             <div class="text-center"><span class="text-emerald-400 block text-[10px]">C</span><span id="mealTabC">0</span>g</div>
           </div>
         </div>
-
         <div id="mealCategoriesContainer" class="space-y-3"></div>
       </div>
 
@@ -299,7 +286,7 @@
               <input type="number" id="newFoodCal" placeholder="自動" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-bold text-sky-300" />
             </div>
           </div>
-          <button onclick="addCustomFood()" class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl">
+          <button type="button" onclick="addCustomFood()" class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl">
             マイ食材リストに保存
           </button>
         </div>
@@ -319,22 +306,22 @@
   <!-- ==================== ボトムナビゲーション ==================== -->
   <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800">
     <div class="max-w-md mx-auto grid grid-cols-4 h-16">
-      <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center gap-1 text-sky-400 transition">
+      <button type="button" onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center gap-1 text-sky-400 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         <span class="text-[10px] font-extrabold">ホーム</span>
       </button>
 
-      <button onclick="switchTab('calendar')" id="nav-calendar" class="flex flex-col items-center justify-center gap-1 text-slate-400 transition">
+      <button type="button" onclick="switchTab('calendar')" id="nav-calendar" class="flex flex-col items-center justify-center gap-1 text-slate-400 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
         <span class="text-[10px] font-extrabold">カレンダー</span>
       </button>
 
-      <button onclick="switchTab('workout')" id="nav-workout" class="flex flex-col items-center justify-center gap-1 text-slate-400 transition">
+      <button type="button" onclick="switchTab('workout')" id="nav-workout" class="flex flex-col items-center justify-center gap-1 text-slate-400 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8h2v8H4V8zm14 0h2v8h-2V8zM2 10h2v4H2v-4zm18 0h2v4h-2v-4zM6 11h12v2H6v-2z"/></svg>
         <span class="text-[10px] font-extrabold">筋トレ</span>
       </button>
 
-      <button onclick="switchTab('meal')" id="nav-meal" class="flex flex-col items-center justify-center gap-1 text-slate-400 transition">
+      <button type="button" onclick="switchTab('meal')" id="nav-meal" class="flex flex-col items-center justify-center gap-1 text-slate-400 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
         <span class="text-[10px] font-extrabold">食事</span>
       </button>
@@ -346,7 +333,7 @@
     <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-4 space-y-3 max-h-[85vh] flex flex-col">
       <div class="flex items-center justify-between">
         <h3 class="text-sm font-extrabold text-white"><span id="modalMealCategoryLabel" class="text-sky-400">朝食</span> に追加</h3>
-        <button onclick="closeFoodPickerModal()" class="text-slate-400 text-lg px-2">✕</button>
+        <button type="button" onclick="closeFoodPickerModal()" class="text-slate-400 text-lg px-2">✕</button>
       </div>
       <input type="text" id="modalFoodSearch" oninput="renderModalFoodList()" placeholder="食材を検索..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
       <div id="modalFoodList" class="overflow-y-auto space-y-1.5 flex-1 pr-1"></div>
@@ -357,13 +344,13 @@
           <span id="selectedFoodPreview" class="text-xs font-bold text-sky-400"></span>
         </div>
         <div class="flex items-center gap-1.5">
-          <button onclick="setMultiplier(0.5)" class="flex-1 py-1.5 rounded-lg bg-slate-700 text-xs font-bold text-white">0.5倍</button>
-          <button onclick="setMultiplier(1)" class="flex-1 py-1.5 rounded-lg bg-sky-500/30 border border-sky-400 text-xs font-bold text-sky-300">1倍</button>
-          <button onclick="setMultiplier(1.5)" class="flex-1 py-1.5 rounded-lg bg-slate-700 text-xs font-bold text-white">1.5倍</button>
-          <button onclick="setMultiplier(2)" class="flex-1 py-1.5 rounded-lg bg-slate-700 text-xs font-bold text-white">2倍</button>
+          <button type="button" onclick="setMultiplier(0.5)" class="flex-1 py-1.5 rounded-lg bg-slate-700 text-xs font-bold text-white">0.5倍</button>
+          <button type="button" onclick="setMultiplier(1)" class="flex-1 py-1.5 rounded-lg bg-sky-500/30 border border-sky-400 text-xs font-bold text-sky-300">1倍</button>
+          <button type="button" onclick="setMultiplier(1.5)" class="flex-1 py-1.5 rounded-lg bg-slate-700 text-xs font-bold text-white">1.5倍</button>
+          <button type="button" onclick="setMultiplier(2)" class="flex-1 py-1.5 rounded-lg bg-slate-700 text-xs font-bold text-white">2倍</button>
           <input type="number" step="0.1" id="foodMultiplierInput" value="1" oninput="updateSelectedFoodPreview()" class="w-16 bg-slate-900 border border-slate-600 rounded-lg px-2 py-1 text-xs font-bold text-center text-white" />
         </div>
-        <button onclick="confirmAddMealItem()" class="w-full bg-sky-500 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl">
+        <button type="button" onclick="confirmAddMealItem()" class="w-full bg-sky-500 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl">
           この内容で記録する
         </button>
       </div>
@@ -375,7 +362,7 @@
     <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-4 space-y-4 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-sm font-extrabold text-white">目標PFC・データ管理</h3>
-        <button onclick="closeSettingsModal()" class="text-slate-400 text-lg px-2">✕</button>
+        <button type="button" onclick="closeSettingsModal()" class="text-slate-400 text-lg px-2">✕</button>
       </div>
 
       <div class="space-y-2.5">
@@ -398,19 +385,19 @@
             <input type="number" id="setTargetC" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white" />
           </div>
         </div>
-        <button onclick="saveTargetSettings()" class="w-full bg-sky-500 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl">
+        <button type="button" onclick="saveTargetSettings()" class="w-full bg-sky-500 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl">
           目標を保存する
         </button>
       </div>
 
       <div class="pt-3 border-t border-slate-800 space-y-2">
-        <p class="text-xs font-bold text-slate-300">データのバックアップ（機種変更・引き継ぎ用）</p>
-        <p class="text-[11px] text-slate-400">記録データはiPhone内に自動保存されます。念のためテキストでコピーしてメモ帳等に保管もできます。</p>
+        <p class="text-xs font-bold text-slate-300">データのバックアップ</p>
+        <p class="text-[11px] text-slate-400">記録データは端末内に自動保存されます。テキストでコピーして保管・復元もできます。</p>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="exportBackupText()" class="bg-slate-800 border border-slate-700 text-sky-400 font-bold text-xs py-2 rounded-xl">
+          <button type="button" onclick="exportBackupText()" class="bg-slate-800 border border-slate-700 text-sky-400 font-bold text-xs py-2 rounded-xl">
             バックアップをコピー
           </button>
-          <button onclick="importBackupText()" class="bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs py-2 rounded-xl">
+          <button type="button" onclick="importBackupText()" class="bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs py-2 rounded-xl">
             バックアップを復元
           </button>
         </div>
@@ -434,11 +421,11 @@
     ];
 
     const EXERCISE_PRESETS = {
-      '胸': ['ベンチプレス', 'スミスベンチプレス', 'インクラインバーベルプレス', 'ダンベルプレス', 'インクラインダンベルプレス', 'ダンベルフライ', 'ケーブルクロスオーバー', 'ディップス'],
-      '背中': ['ラットプルダウン', 'ローロウ', 'ダイバージングロウロウ', 'シーテッドロウ', 'ベントオーバーロウ', 'ワンハンドダンベルロウ'],
+      '胸': ['ベンチプレス', 'スミスベンチプレス', 'インクラインバーベルプレス', 'ダンベルプレス', 'インクラインダンベルプレス', 'ペックフライ', 'ダンベルフライ', 'ケーブルクロスオーバー', 'ディップス'],
+      '背中': ['チンニング（懸垂）', 'ラットプルダウン', 'ローロウ', 'ダイバージングロウロウ', 'シーテッドロウ', 'ベントオーバーロウ', 'ワンハンドダンベルロウ'],
       '脚': ['アングルレッグプレス', '45度レッグプレス', 'レッグエクステンション', 'レッグカール', 'ブルガリアンスクワット', 'カーフレイズ'],
       '肩': ['ショルダープレス', 'ダンベルサイドレイズ', 'リアデルトフライ', 'アップライトロウ', 'フェイスプル', 'シュラッグ'],
-      '腕': ['バーベルカール', 'インクラインダンベルカール', 'ハンマーカール', 'バーベルエクステンション', 'プレスダウン', 'スカルクラッシャー', 'リストカール', 'リストローラー', 'シュラッグ'],
+      '腕': ['バーベルカール', 'ダンベルカール', 'インクラインダンベルカール', 'ハンマーカール', 'バーベルエクステンション', 'プレスダウン', 'スカルクラッシャー', 'リストカール', 'リストローラー', 'シュラッグ'],
       'その他': ['チンニング（懸垂）', 'バックエクステンション', 'アブローラー（立ちコロ）', 'アブローラー（膝コロ）', 'ハンギングレッグレイズ', 'クランチ']
     };
 
@@ -446,9 +433,14 @@
 
     let appData = {
       targets: { cal: 2400, p: 180, f: 60, c: 285 },
-      foods: [...DEFAULT_FOODS],
+      foods: DEFAULT_FOODS.slice(),
       logs: {}
     };
+
+    function getTodayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
 
     let currentDate = getTodayStr();
     let calendarViewYear = new Date().getFullYear();
@@ -457,20 +449,60 @@
     let activeModalMealCategory = '朝食';
     let selectedFoodForModal = null;
 
-    function getTodayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }  function loadData() { try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const parsed = JSON.parse(raw); appData = { ...appData, ...parsed }; if (!appData.foods \vert{}\vert{} appData.foods.length === 0) { appData.foods = [...DEFAULT_FOODS]; } } } catch (e) { console.error(e); } }  function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }  function getDayLog(dateStr) { if (!appData.logs[dateStr]) { appData.logs[dateStr] = { weight: '', bodyFat: '', workouts: [], meals: { '朝食': [], '昼食': [], '夕食': [], '間食': [] } }; } return appData.logs[dateStr]; }  function init() { loadData(); const picker = document.getElementById('globalDatePicker'); picker.value = currentDate; picker.addEventListener('change', (e) => { if (e.target.value) { currentDate = e.target.value; const parts = currentDate.split('-'); calendarViewYear = parseInt(parts[0], 10); calendarViewMonth = parseInt(parts[1], 10) - 1; refreshAllViews(); } });  renderBodyPartButtons(); onSelectBodyPart('胸'); refreshAllViews(); }  function refreshAllViews() { document.getElementById('headerDateLabel').textContent = formatDateJP(currentDate); document.getElementById('globalDatePicker').value = currentDate; renderHome(); renderCalendar(); renderWorkoutTab(); renderMealTab(); renderFoodDBList(); }  function formatDateJP(dateStr) { const [y, m, d] = dateStr.split('-'); const days = ['日', '月', '火', '水', '木', '金', '土']; const dt = new Date(Number(y), Number(m) - 1, Number(d)); return `${Number(m)}月${Number(d)}日 (${days[dt.getDay()]})`;
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            appData.targets = parsed.targets || appData.targets;
+            appData.foods = Array.isArray(parsed.foods) && parsed.foods.length > 0 ? parsed.foods : DEFAULT_FOODS.slice();
+            appData.logs = parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {};
+          }
+        }
+      } catch (e) {
+        console.error('loadData error:', e);
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        console.error('saveData error:', e);
+      }
+    }
+
+    function getDayLog(dateStr) {
+      if (!appData.logs[dateStr]) {
+        appData.logs[dateStr] = {
+          weight: '',
+          bodyFat: '',
+          workouts: [],
+          meals: { '朝食': [], '昼食': [], '夕食': [], '間食': [] }
+        };
+      }
+      if (!Array.isArray(appData.logs[dateStr].workouts)) appData.logs[dateStr].workouts = [];
+      if (!appData.logs[dateStr].meals) appData.logs[dateStr].meals = { '朝食': [], '昼食': [], '夕食': [], '間食': [] };
+      return appData.logs[dateStr];
+    }
+
+    function formatDateJP(dateStr) {
+      const parts = dateStr.split('-');
+      const days = ['日', '月', '火', '水', '木', '金', '土'];
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return Number(parts[1]) + '月' + Number(parts[2]) + '日 (' + days[dt.getDay()] + ')';
     }
 
     function switchTab(tabName) {
-      ['home', 'calendar', 'workout', 'meal'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName); const navBtn = document.getElementById(`nav-${t}`);
-        if (t === tabName) {
-          navBtn.classList.remove('text-slate-400');
-          navBtn.classList.add('text-sky-400');
-        } else {
-          navBtn.classList.remove('text-sky-400');
-          navBtn.classList.add('text-slate-400');
+      const tabs = ['home', 'calendar', 'workout', 'meal'];
+      tabs.forEach(function(t) {
+        const sec = document.getElementById('tab-' + t);
+        const btn = document.getElementById('nav-' + t);
+        if (sec) sec.classList.toggle('hidden', t !== tabName);
+        if (btn) {
+          btn.classList.toggle('text-sky-400', t === tabName);
+          btn.classList.toggle('text-slate-400', t !== tabName);
         }
       });
       refreshAllViews();
@@ -479,8 +511,9 @@
     function calcDayMacros(dateStr) {
       const log = getDayLog(dateStr);
       let cal = 0, p = 0, f = 0, c = 0;
-      MEAL_CATEGORIES.forEach(cat => {
-        (log.meals[cat] || []).forEach(item => {
+      MEAL_CATEGORIES.forEach(function(cat) {
+        const items = log.meals[cat] || [];
+        items.forEach(function(item) {
           cal += Number(item.cal) || 0;
           p += Number(item.p) || 0;
           f += Number(item.f) || 0;
@@ -495,6 +528,18 @@
       };
     }
 
+    function refreshAllViews() {
+      const headerLabel = document.getElementById('headerDateLabel');
+      const picker = document.getElementById('globalDatePicker');
+      if (headerLabel) headerLabel.textContent = formatDateJP(currentDate);
+      if (picker) picker.value = currentDate;
+      renderHome();
+      renderCalendar();
+      renderWorkoutTab();
+      renderMealTab();
+      renderFoodDBList();
+    }
+
     function renderHome() {
       const macros = calcDayMacros(currentDate);
       const t = appData.targets;
@@ -502,15 +547,32 @@
       document.getElementById('homeTotalCal').textContent = macros.cal;
       document.getElementById('homeTargetCal').textContent = t.cal;
       const pct = t.cal > 0 ? Math.min(100, Math.round((macros.cal / t.cal) * 100)) : 0;
-      document.getElementById('homeCalPercent').textContent = `${pct}\%`; const calBar = document.getElementById('homeCalBar'); calBar.style.width = `${pct}%`;
-      calBar.className = `h-full rounded-full transition-all duration-300 ${macros.cal > t.cal ? 'bg-rose-400' : 'bg-sky-400'}`;  const remain = t.cal - macros.cal; const badge = document.getElementById('calRemainBadge'); if (remain >= 0) { badge.textContent = `残り ${remain} kcal`;
+      document.getElementById('homeCalPercent').textContent = pct + '%';
+      const calBar = document.getElementById('homeCalBar');
+      calBar.style.width = pct + '%';
+      calBar.className = 'h-full rounded-full transition-all duration-300 ' + (macros.cal > t.cal ? 'bg-rose-400' : 'bg-sky-400');
+
+      const remain = t.cal - macros.cal;
+      const badge = document.getElementById('calRemainBadge');
+      if (remain >= 0) {
+        badge.textContent = '残り ' + remain + ' kcal';
         badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300';
       } else {
-        badge.textContent = `${Math.abs(remain)} kcal 超過`; badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300'; }  document.getElementById('homeP').textContent = macros.p; document.getElementById('targetP').textContent = t.p; document.getElementById('barP').style.width = `${Math.min(100, (macros.p / (t.p || 1)) * 100)}%`;
+        badge.textContent = Math.abs(remain) + ' kcal 超過';
+        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300';
+      }
+
+      document.getElementById('homeP').textContent = macros.p;
+      document.getElementById('targetP').textContent = t.p;
+      document.getElementById('barP').style.width = Math.min(100, (macros.p / (t.p || 1)) * 100) + '%';
 
       document.getElementById('homeF').textContent = macros.f;
       document.getElementById('targetF').textContent = t.f;
-      document.getElementById('barF').style.width = `${Math.min(100, (macros.f / (t.f \vert{}\vert{} 1)) * 100)}\%`;  document.getElementById('homeC').textContent = macros.c; document.getElementById('targetC').textContent = t.c; document.getElementById('barC').style.width = `${Math.min(100, (macros.c / (t.c || 1)) * 100)}%`;
+      document.getElementById('barF').style.width = Math.min(100, (macros.f / (t.f || 1)) * 100) + '%';
+
+      document.getElementById('homeC').textContent = macros.c;
+      document.getElementById('targetC').textContent = t.c;
+      document.getElementById('barC').style.width = Math.min(100, (macros.c / (t.c || 1)) * 100) + '%';
 
       const log = getDayLog(currentDate);
       document.getElementById('inputWeight').value = log.weight || '';
@@ -519,17 +581,14 @@
       renderWeightChart();
 
       const wBox = document.getElementById('homeWorkoutSummary');
-      if (!log.workouts || log.workouts.length === 0) {
+      if (!log.workouts.length) {
         wBox.innerHTML = '<span class="text-slate-500 text-xs">記録はまだありません</span>';
       } else {
-        const parts = [...new Set(log.workouts.map(w => w.part))];
-        const totalSets = log.workouts.reduce((sum, w) => sum + (Number(w.sets) || 1), 0);
-        wBox.innerHTML = `
-          <div class="flex flex-wrap gap-1.5 mb-2">
-            ${parts.map(pt => `<span class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 text-xs font-bold">${pt}</span>`).join('')}
-          </div>
-          <p class="text-xs text-slate-300">合計 ${totalSets} セット実施済み</p>
-        `;
+        const parts = Array.from(new Set(log.workouts.map(function(w) { return w.part; })));
+        const totalSets = log.workouts.reduce(function(sum, w) { return sum + (Number(w.sets) || 1); }, 0);
+        wBox.innerHTML = '<div class="flex flex-wrap gap-1.5 mb-2">' +
+          parts.map(function(pt) { return '<span class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 text-xs font-bold">' + pt + '</span>'; }).join('') +
+          '</div><p class="text-xs text-slate-300">合計 ' + totalSets + ' セット実施済み</p>';
       }
     }
 
@@ -546,12 +605,12 @@
     function renderWeightChart() {
       const container = document.getElementById('weightChartContainer');
       const entries = Object.keys(appData.logs)
-        .filter(d => appData.logs[d].weight)
+        .filter(function(d) { return appData.logs[d] && appData.logs[d].weight; })
         .sort()
         .slice(-7)
-        .map(d => ({ date: d.slice(5).replace('-', '/'), w: Number(appData.logs[d].weight) }));
+        .map(function(d) { return { date: d.slice(5).replace('-', '/'), w: Number(appData.logs[d].weight) }; });
 
-      if (entries.length === 0) {
+      if (!entries.length) {
         container.innerHTML = '<span class="text-xs text-slate-500">体重を記録するとグラフが表示されます</span>';
         document.getElementById('weightDiffText').textContent = '';
         return;
@@ -559,42 +618,34 @@
 
       if (entries.length >= 2) {
         const diff = (entries[entries.length - 1].w - entries[entries.length - 2].w).toFixed(1);
-        const sign = diff > 0 ? '+' : '';
-        document.getElementById('weightDiffText').textContent = `前回比 ${sign}${diff} kg`;
+        document.getElementById('weightDiffText').textContent = '前回比 ' + (diff > 0 ? '+' : '') + diff + ' kg';
       } else {
         document.getElementById('weightDiffText').textContent = '';
       }
 
-      const weights = entries.map(e => e.w);
-      const minW = Math.min(...weights) - 0.5;
-      const maxW = Math.max(...weights) + 0.5;
+      const weights = entries.map(function(e) { return e.w; });
+      const minW = Math.min.apply(null, weights) - 0.5;
+      const maxW = Math.max.apply(null, weights) + 0.5;
       const range = maxW - minW || 1;
-      document.getElementById('chartRangeLabel').textContent = `${Math.min(...weights)}〜${Math.max(...weights)}kg`;
+      document.getElementById('chartRangeLabel').textContent = Math.min.apply(null, weights) + '〜' + Math.max.apply(null, weights) + 'kg';
 
-      const width = 300;
-      const height = 85;
-      const padX = 22;
-      const padY = 18;
-
-      const pts = entries.map((e, i) => {
+      const width = 300, height = 85, padX = 22, padY = 18;
+      const pts = entries.map(function(e, i) {
         const x = entries.length === 1 ? width / 2 : padX + (i / (entries.length - 1)) * (width - padX * 2);
         const y = height - padY - ((e.w - minW) / range) * (height - padY * 2);
-        return { x, y, ...e };
+        return { x: x, y: y, w: e.w, date: e.date };
       });
 
-      const poly = pts.map(p => `${p.x},${p.y}`).join(' ');
-      const circles = pts.map(p => `
-        <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#38bdf8" />
-        <text x="${p.x}" y="${p.y - 7}" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="bold">${p.w}</text>
-        <text x="${p.x}" y="${height - 2}" text-anchor="middle" fill="#64748b" font-size="8">${p.date}</text>
-      `).join('');
+      const poly = pts.map(function(p) { return p.x + ',' + p.y; }).join(' ');
+      const circles = pts.map(function(p) {
+        return '<circle cx="' + p.x + '" cy="' + p.y + '" r="3.5" fill="#38bdf8" />' +
+          '<text x="' + p.x + '" y="' + (p.y - 7) + '" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="bold">' + p.w + '</text>' +
+          '<text x="' + p.x + '" y="' + (height - 2) + '" text-anchor="middle" fill="#64748b" font-size="8">' + p.date + '</text>';
+      }).join('');
 
-      container.innerHTML = `
-        <svg viewBox="0 0 ${width}${height}" class="w-full h-full overflow-visible">
-          ${pts.length > 1 ? `<polyline fill="none" stroke="#38bdf8" stroke-width="2.2" points="${poly}" />` : ''}
-          ${circles}
-        </svg>
-      `;
+      container.innerHTML = '<svg viewBox="0 0 ' + width + ' ' + height + '" class="w-full h-full overflow-visible">' +
+        (pts.length > 1 ? '<polyline fill="none" stroke="#38bdf8" stroke-width="2.2" points="' + poly + '" />' : '') +
+        circles + '</svg>';
     }
 
     function changeCalendarMonth(delta) {
@@ -610,7 +661,7 @@
     }
 
     function renderCalendar() {
-      document.getElementById('calendarMonthTitle').textContent = `${calendarViewYear}年 ${calendarViewMonth + 1}月`;
+      document.getElementById('calendarMonthTitle').textContent = calendarViewYear + '年 ' + (calendarViewMonth + 1) + '月';
       const grid = document.getElementById('calendarGrid');
       grid.innerHTML = '';
 
@@ -618,32 +669,39 @@
       const daysInMonth = new Date(calendarViewYear, calendarViewMonth + 1, 0).getDate();
 
       for (let i = 0; i < firstDay; i++) {
-        grid.innerHTML += `<div class="h-16 rounded-xl bg-slate-900/30"></div>`;
+        const blank = document.createElement('div');
+        blank.className = 'h-16 rounded-xl bg-slate-900/30';
+        grid.appendChild(blank);
       }
 
       for (let d = 1; d <= daysInMonth; d++) {
-        const dateStr = `${calendarViewYear}-${String(calendarViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`; const log = appData.logs[dateStr]; const isSelected = dateStr === currentDate; const macros = log ? calcDayMacros(dateStr) : { cal: 0 }; const hasMeal = macros.cal > 0; const calDotColor = macros.cal > appData.targets.cal ? 'bg-rose-400' : 'bg-emerald-400'; const parts = log && log.workouts ? [...new Set(log.workouts.map(w => w.part))] : []; const weightVal = log && log.weight ? `${log.weight}` : '';
+        const dateStr = calendarViewYear + '-' + String(calendarViewMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        const log = appData.logs[dateStr];
+        const isSelected = dateStr === currentDate;
+        const macros = log ? calcDayMacros(dateStr) : { cal: 0 };
+        const hasMeal = macros.cal > 0;
+        const calDotColor = macros.cal > appData.targets.cal ? 'bg-rose-400' : 'bg-emerald-400';
+        const parts = log && Array.isArray(log.workouts) ? Array.from(new Set(log.workouts.map(function(w) { return w.part; }))) : [];
+        const weightVal = log && log.weight ? String(log.weight) : '';
 
         const cell = document.createElement('button');
-        cell.onclick = () => {
+        cell.type = 'button';
+        cell.onclick = function() {
           currentDate = dateStr;
           refreshAllViews();
         };
-        cell.className = `h-16 rounded-xl p-1 flex flex-col justify-between items-center border transition ${
-          isSelected
-            ? 'bg-sky-500/20 border-sky-400'
-            : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'
-        }`;
+        cell.className = 'h-16 rounded-xl p-1 flex flex-col justify-between items-center border transition ' +
+          (isSelected ? 'bg-sky-500/20 border-sky-400' : 'bg-slate-900/70 border-slate-800 hover:border-slate-700');
 
-        cell.innerHTML = `
-          <div class="w-full flex items-center justify-between px-0.5">
-            <span class="text-[11px] font-bold ${isSelected ? 'text-sky-300' : 'text-slate-300'}">${d}</span>${hasMeal ? `<span class="w-1.5 h-1.5 rounded-full ${calDotColor}"></span>` : ''}
-          </div>
-          <div class="flex flex-wrap justify-center gap-0.5">
-            ${parts.slice(0, 2).map(pt => `<span class="text-[9px] leading-tight px-1 rounded bg-sky-500/30 text-sky-300 font-bold">${pt}</span>`).join('')}
-          </div>
-          <span class="text-[9px] text-slate-400 font-medium h-3">${weightVal ? weightVal + 'k' : ''}</span>
-        `;
+        cell.innerHTML =
+          '<div class="w-full flex items-center justify-between px-0.5">' +
+            '<span class="text-[11px] font-bold ' + (isSelected ? 'text-sky-300' : 'text-slate-300') + '">' + d + '</span>' +
+            (hasMeal ? '<span class="w-1.5 h-1.5 rounded-full ' + calDotColor + '"></span>' : '') +
+          '</div>' +
+          '<div class="flex flex-wrap justify-center gap-0.5">' +
+            parts.slice(0, 2).map(function(pt) { return '<span class="text-[9px] leading-tight px-1 rounded bg-sky-500/30 text-sky-300 font-bold">' + pt + '</span>'; }).join('') +
+          '</div>' +
+          '<span class="text-[9px] text-slate-400 font-medium h-3">' + (weightVal ? weightVal + 'k' : '') + '</span>';
         grid.appendChild(cell);
       }
 
@@ -653,46 +711,37 @@
     function renderCalendarDetail() {
       const log = getDayLog(currentDate);
       const macros = calcDayMacros(currentDate);
-      document.getElementById('calDetailDate').textContent = `${formatDateJP(currentDate)} の記録`;
+      document.getElementById('calDetailDate').textContent = formatDateJP(currentDate) + ' の記録';
       document.getElementById('calDetailWeight').textContent = log.weight
-        ? `体重: ${log.weight}kg${log.bodyFat ? `(${log.bodyFat}%)` : ''}`
+        ? '体重: ' + log.weight + 'kg' + (log.bodyFat ? ' (' + log.bodyFat + '%)' : '')
         : '体重: 未記録';
 
       const pfcEl = document.getElementById('calDetailPfc');
       if (macros.cal > 0) {
-        pfcEl.innerHTML = `
-          <div class="flex justify-between font-bold text-white mb-1">
-            <span>摂取カロリー</span>
-            <span class="text-sky-400">${macros.cal} kcal</span>
-          </div>
-          <div class="text-[11px] text-slate-400">P: ${macros.p}g / F: ${macros.f}g / C:${macros.c}g</div>
-        `;
+        pfcEl.innerHTML = '<div class="flex justify-between font-bold text-white mb-1"><span>摂取カロリー</span><span class="text-sky-400">' + macros.cal + ' kcal</span></div>' +
+          '<div class="text-[11px] text-slate-400">P: ' + macros.p + 'g / F: ' + macros.f + 'g / C: ' + macros.c + 'g</div>';
       } else {
         pfcEl.textContent = '食事記録なし';
       }
 
       const wEl = document.getElementById('calDetailWorkout');
-      if (log.workouts && log.workouts.length > 0) {
-        wEl.innerHTML = log.workouts.map(w => `
-          <div class="flex justify-between">
-            <span class="font-bold text-slate-200">[${w.part}]${w.name}</span>
-            <span class="text-sky-400 font-bold">${w.weight}kg × ${w.reps}回 × ${w.sets || 1}セット</span>
-          </div>
-        `).join('');
+      if (log.workouts.length > 0) {
+        wEl.innerHTML = log.workouts.map(function(w) {
+          return '<div class="flex justify-between gap-2"><span class="font-bold text-slate-200">[' + w.part + '] ' + w.name + '</span>' +
+            '<span class="text-sky-400 font-bold whitespace-nowrap">' + w.weight + 'kg × ' + w.reps + '回 × ' + (w.sets || 1) + 'セット</span></div>';
+        }).join('');
       } else {
         wEl.textContent = '筋トレ記録なし';
       }
     }
 
-    function jumpToDateAndTab(tabName) {
-      switchTab(tabName);
-    }
-
     function renderBodyPartButtons() {
       const container = document.getElementById('bodyPartButtons');
-      container.innerHTML = Object.keys(EXERCISE_PRESETS).map(part => `
-        <button onclick="onSelectBodyPart('${part}')" id="partBtn-${part}" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${ part === selectedBodyPart ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-900 text-slate-300 border-slate-700' }">${part}</button>
-      `).join('');
+      container.innerHTML = Object.keys(EXERCISE_PRESETS).map(function(part) {
+        const active = part === selectedBodyPart;
+        return '<button type="button" onclick="onSelectBodyPart(\'' + part + '\')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ' +
+          (active ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-900 text-slate-300 border-slate-700') + '">' + part + '</button>';
+      }).join('');
     }
 
     function onSelectBodyPart(part) {
@@ -700,14 +749,13 @@
       renderBodyPartButtons();
       const select = document.getElementById('exercisePresetSelect');
       const list = EXERCISE_PRESETS[part] || [];
-      select.innerHTML = list.map(ex => `<option value="${ex}">${ex}</option>`).join('');
+      select.innerHTML = list.map(function(ex) { return '<option value="' + ex + '">' + ex + '</option>'; }).join('');
       document.getElementById('inputExerciseName').value = list[0] || '';
       updatePrevRecordHint();
     }
 
     function onSelectExercisePreset() {
-      const val = document.getElementById('exercisePresetSelect').value;
-      document.getElementById('inputExerciseName').value = val;
+      document.getElementById('inputExerciseName').value = document.getElementById('exercisePresetSelect').value;
       updatePrevRecordHint();
     }
 
@@ -718,12 +766,13 @@
         hintEl.textContent = '';
         return;
       }
-      const pastDates = Object.keys(appData.logs).filter(d => d < currentDate).sort().reverse();
-      for (const d of pastDates) {
-        const found = (appData.logs[d].workouts || []).filter(w => w.name === name);
+      const pastDates = Object.keys(appData.logs).filter(function(d) { return d < currentDate; }).sort().reverse();
+      for (let i = 0; i < pastDates.length; i++) {
+        const d = pastDates[i];
+        const found = ((appData.logs[d] && appData.logs[d].workouts) || []).filter(function(w) { return w.name === name; });
         if (found.length > 0) {
-          const best = found.reduce((a, b) => (Number(b.weight) > Number(a.weight) ? b : a));
-          hintEl.textContent = `前回 (${d.slice(5).replace('-', '/')}):${best.weight}kg × ${best.reps}回 × ${best.sets || 1}セット`;
+          const best = found.reduce(function(a, b) { return Number(b.weight) > Number(a.weight) ? b : a; });
+          hintEl.textContent = '前回 (' + d.slice(5).replace('-', '/') + '): ' + best.weight + 'kg × ' + best.reps + '回 × ' + (best.sets || 1) + 'セット';
           return;
         }
       }
@@ -734,22 +783,22 @@
       const name = document.getElementById('inputExerciseName').value.trim();
       const weight = document.getElementById('inputWorkoutWeight').value;
       const reps = document.getElementById('inputWorkoutReps').value;
-      const sets = document.getElementById('inputWorkoutSets').value || 1;
+      const setsRaw = document.getElementById('inputWorkoutSets').value;
       const memo = document.getElementById('inputWorkoutMemo').value.trim();
 
-      if (!name || !weight || !reps) {
-        alert('種目名・重量・回数を入力してな！');
+      if (!name || weight === '' || reps === '') {
+        alert('種目名・重量・回数を入力してください');
         return;
       }
       const log = getDayLog(currentDate);
       log.workouts.push({
-        id: Date.now().toString(),
+        id: String(Date.now()),
         part: selectedBodyPart,
-        name,
+        name: name,
         weight: parseFloat(weight),
         reps: parseInt(reps, 10),
-        sets: Math.max(1, parseInt(sets, 10)),
-        memo
+        sets: Math.max(1, parseInt(setsRaw, 10) || 1),
+        memo: memo
       });
       saveData();
       document.getElementById('inputWorkoutMemo').value = '';
@@ -758,7 +807,7 @@
 
     function deleteWorkoutSet(id) {
       const log = getDayLog(currentDate);
-      log.workouts = log.workouts.filter(w => w.id !== id);
+      log.workouts = log.workouts.filter(function(w) { return String(w.id) !== String(id); });
       saveData();
       refreshAllViews();
     }
@@ -767,19 +816,272 @@
       updatePrevRecordHint();
       const log = getDayLog(currentDate);
       const listEl = document.getElementById('workoutLogList');
-      if (!log.workouts || log.workouts.length === 0) {
+      if (!log.workouts.length) {
         listEl.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">まだ記録がありません</p>';
         return;
       }
-      listEl.innerHTML = log.workouts.map((w) => `
-        <div class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-3 flex items-center justify-between">
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">${w.part}</span>
-              <span class="text-xs font-extrabold text-white">${w.name}</span>
-            </div>
-            <div class="text-sm font-black text-sky-400 mt-1">${w.weight} kg × ${w.reps} 回 × ${w.sets || 1} セット</div>
-            ${w.memo ? `<p class="text-[11px] text-slate-400 mt-0.5">${w.memo}</p>` : ''}
-          </div>
-          <button onclick="deleteWorkoutSet('${w.id}')" class="text-xs text-slate-500 hover:text-rose-400 px-2 py-1">削除</button>
-        </div>
+      listEl.innerHTML = log.workouts.map(function(w) {
+        return '<div class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-3 flex items-center justify-between">' +
+          '<div>' +
+            '<div class="flex items-center gap-1.5">' +
+              '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">' + w.part + '</span>' +
+              '<span class="text-xs font-extrabold text-white">' + w.name + '</span>' +
+            '</div>' +
+            '<div class="text-sm font-black text-sky-400 mt-1">' + w.weight + ' kg × ' + w.reps + ' 回 × ' + (w.sets || 1) + ' セット</div>' +
+            (w.memo ? '<p class="text-[11px] text-slate-400 mt-0.5">' + w.memo + '</p>' : '') +
+          '</div>' +
+          '<button type="button" onclick="deleteWorkoutSet(\'' + w.id + '\')" class="text-xs text-slate-500 hover:text-rose-400 px-2 py-1">削除</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    function switchMealSubTab(mode) {
+      const isLog = mode === 'log';
+      document.getElementById('mealSubLogView').classList.toggle('hidden', !isLog);
+      document.getElementById('mealSubDbView').classList.toggle('hidden', isLog);
+      document.getElementById('subTabMealLog').className = isLog
+        ? 'py-2 text-xs font-extrabold rounded-lg bg-sky-500 text-slate-950 transition'
+        : 'py-2 text-xs font-extrabold rounded-lg text-slate-300 transition';
+      document.getElementById('subTabFoodDB').className = !isLog
+        ? 'py-2 text-xs font-extrabold rounded-lg bg-sky-500 text-slate-950 transition'
+        : 'py-2 text-xs font-extrabold rounded-lg text-slate-300 transition';
+    }
+
+    function renderMealTab() {
+      const macros = calcDayMacros(currentDate);
+      document.getElementById('mealTabCal').textContent = macros.cal;
+      document.getElementById('mealTabP').textContent = macros.p;
+      document.getElementById('mealTabF').textContent = macros.f;
+      document.getElementById('mealTabC').textContent = macros.c;
+
+      const log = getDayLog(currentDate);
+      const container = document.getElementById('mealCategoriesContainer');
+      container.innerHTML = MEAL_CATEGORIES.map(function(cat) {
+        const items = log.meals[cat] || [];
+        const catCal = Math.round(items.reduce(function(s, i) { return s + (Number(i.cal) || 0); }, 0));
+        return '<div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-3.5 space-y-2.5">' +
+          '<div class="flex items-center justify-between">' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="text-sm font-extrabold text-white">' + cat + '</span>' +
+              '<span class="text-xs font-bold text-sky-400">' + catCal + ' kcal</span>' +
+            '</div>' +
+            '<button type="button" onclick="openFoodPickerModal(\'' + cat + '\')" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-extrabold active:scale-95">+ マイ食材から追加</button>' +
+          '</div>' +
+          '<div class="space-y-1.5">' +
+            (items.length === 0 ? '<p class="text-[11px] text-slate-500">記録なし</p>' : items.map(function(item) {
+              return '<div class="bg-slate-900/80 rounded-xl px-3 py-2 flex items-center justify-between">' +
+                '<div>' +
+                  '<div class="text-xs font-bold text-slate-200">' + item.name + ' <span class="text-[10px] text-slate-400">(' + item.amountLabel + ')</span></div>' +
+                  '<div class="text-[10px] text-slate-400 mt-0.5">' + item.cal + 'kcal | P:' + item.p + 'g F:' + item.f + 'g C:' + item.c + 'g</div>' +
+                '</div>' +
+                '<button type="button" onclick="deleteMealItem(\'' + cat + '\', \'' + item.id + '\')" class="text-xs text-slate-500 hover:text-rose-400 pl-2">✕</button>' +
+              '</div>';
+            }).join('')) +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function deleteMealItem(cat, id) {
+      const log = getDayLog(currentDate);
+      log.meals[cat] = (log.meals[cat] || []).filter(function(i) { return String(i.id) !== String(id); });
+      saveData();
+      refreshAllViews();
+    }
+
+    function autoCalcFoodCal() {
+      const p = parseFloat(document.getElementById('newFoodP').value) || 0;
+      const f = parseFloat(document.getElementById('newFoodF').value) || 0;
+      const c = parseFloat(document.getElementById('newFoodC').value) || 0;
+      document.getElementById('newFoodCal').value = Math.round(p * 4 + f * 9 + c * 4);
+    }
+
+    function addCustomFood() {
+      const name = document.getElementById('newFoodName').value.trim();
+      const unit = document.getElementById('newFoodUnit').value.trim() || '1食分';
+      const p = parseFloat(document.getElementById('newFoodP').value) || 0;
+      const f = parseFloat(document.getElementById('newFoodF').value) || 0;
+      const c = parseFloat(document.getElementById('newFoodC').value) || 0;
+      const cal = parseFloat(document.getElementById('newFoodCal').value) || Math.round(p * 4 + f * 9 + c * 4);
+      if (!name) {
+        alert('食材名を入力してください');
+        return;
+      }
+      appData.foods.unshift({ id: 'food_' + Date.now(), name: name, unit: unit, p: p, f: f, c: c, cal: cal });
+      saveData();
+      ['newFoodName', 'newFoodUnit', 'newFoodP', 'newFoodF', 'newFoodC', 'newFoodCal'].forEach(function(id) {
+        document.getElementById(id).value = '';
+      });
+      renderFoodDBList();
+    }
+
+    function deleteCustomFood(id) {
+      if (!confirm('この食材をリストから削除しますか？')) return;
+      appData.foods = appData.foods.filter(function(f) { return String(f.id) !== String(id); });
+      saveData();
+      renderFoodDBList();
+    }
+
+    function renderFoodDBList() {
+      const q = (document.getElementById('foodDbSearch').value || '').toLowerCase();
+      const filtered = appData.foods.filter(function(f) { return f.name.toLowerCase().indexOf(q) !== -1; });
+      document.getElementById('foodDbListContainer').innerHTML = filtered.map(function(f) {
+        return '<div class="bg-slate-900/90 border border-slate-700/60 rounded-xl p-2.5 flex items-center justify-between">' +
+          '<div>' +
+            '<div class="text-xs font-extrabold text-white">' + f.name + ' <span class="text-[10px] font-normal text-slate-400">[' + f.unit + ']</span></div>' +
+            '<div class="text-[11px] text-slate-400 mt-0.5">' + f.cal + 'kcal / P:' + f.p + 'g F:' + f.f + 'g C:' + f.c + 'g</div>' +
+          '</div>' +
+          '<button type="button" onclick="deleteCustomFood(\'' + f.id + '\')" class="text-xs text-slate-500 hover:text-rose-400 px-2">削除</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    function openFoodPickerModal(cat) {
+      activeModalMealCategory = cat;
+      selectedFoodForModal = null;
+      document.getElementById('modalMealCategoryLabel').textContent = cat;
+      document.getElementById('modalFoodSearch').value = '';
+      document.getElementById('modalSelectedFoodBox').classList.add('hidden');
+      document.getElementById('foodPickerModal').classList.remove('hidden');
+      renderModalFoodList();
+    }
+
+    function closeFoodPickerModal() {
+      document.getElementById('foodPickerModal').classList.add('hidden');
+    }
+
+    function renderModalFoodList() {
+      const q = (document.getElementById('modalFoodSearch').value || '').toLowerCase();
+      const filtered = appData.foods.filter(function(f) { return f.name.toLowerCase().indexOf(q) !== -1; });
+      document.getElementById('modalFoodList').innerHTML = filtered.map(function(f) {
+        return '<button type="button" onclick="selectFoodInModal(\'' + f.id + '\')" class="w-full text-left bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl p-2.5 transition">' +
+          '<div class="flex justify-between items-center">' +
+            '<span class="text-xs font-extrabold text-white">' + f.name + '</span>' +
+            '<span class="text-xs font-bold text-sky-400">' + f.cal + ' kcal</span>' +
+          '</div>' +
+          '<div class="text-[10px] text-slate-400 mt-0.5">' + f.unit + ' ｜ P:' + f.p + 'g F:' + f.f + 'g C:' + f.c + 'g</div>' +
+        '</button>';
+      }).join('');
+    }
+
+    function selectFoodInModal(id) {
+      selectedFoodForModal = appData.foods.find(function(f) { return String(f.id) === String(id); });
+      if (!selectedFoodForModal) return;
+      document.getElementById('foodMultiplierInput').value = 1;
+      document.getElementById('modalSelectedFoodBox').classList.remove('hidden');
+      updateSelectedFoodPreview();
+    }
+
+    function setMultiplier(val) {
+      document.getElementById('foodMultiplierInput').value = val;
+      updateSelectedFoodPreview();
+    }
+
+    function updateSelectedFoodPreview() {
+      if (!selectedFoodForModal) return;
+      const mult = parseFloat(document.getElementById('foodMultiplierInput').value) || 1;
+      const f = selectedFoodForModal;
+      document.getElementById('selectedFoodTitle').textContent = f.name + ' × ' + mult;
+      document.getElementById('selectedFoodPreview').textContent =
+        Math.round(f.cal * mult) + 'kcal (P:' + (Math.round(f.p * mult * 10) / 10) +
+        ' F:' + (Math.round(f.f * mult * 10) / 10) + ' C:' + (Math.round(f.c * mult * 10) / 10) + ')';
+    }
+
+    function confirmAddMealItem() {
+      if (!selectedFoodForModal) return;
+      const mult = parseFloat(document.getElementById('foodMultiplierInput').value) || 1;
+      const f = selectedFoodForModal;
+      const log = getDayLog(currentDate);
+      if (!Array.isArray(log.meals[activeModalMealCategory])) log.meals[activeModalMealCategory] = [];
+      log.meals[activeModalMealCategory].push({
+        id: 'm_' + Date.now(),
+        name: f.name,
+        amountLabel: f.unit + ' × ' + mult,
+        cal: Math.round(f.cal * mult),
+        p: Math.round(f.p * mult * 10) / 10,
+        f: Math.round(f.f * mult * 10) / 10,
+        c: Math.round(f.c * mult * 10) / 10
+      });
+      saveData();
+      closeFoodPickerModal();
+      refreshAllViews();
+    }
+
+    function openSettingsModal() {
+      document.getElementById('setTargetCal').value = appData.targets.cal;
+      document.getElementById('setTargetP').value = appData.targets.p;
+      document.getElementById('setTargetF').value = appData.targets.f;
+      document.getElementById('setTargetC').value = appData.targets.c;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function saveTargetSettings() {
+      appData.targets = {
+        cal: parseInt(document.getElementById('setTargetCal').value, 10) || 2400,
+        p: parseInt(document.getElementById('setTargetP').value, 10) || 180,
+        f: parseInt(document.getElementById('setTargetF').value, 10) || 60,
+        c: parseInt(document.getElementById('setTargetC').value, 10) || 285
+      };
+      saveData();
+      closeSettingsModal();
+      refreshAllViews();
+    }
+
+    function exportBackupText() {
+      const json = JSON.stringify(appData);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(json).then(function() {
+          alert('バックアップデータをコピーしました！');
+        }).catch(function() {
+          prompt('以下をコピーして保存してください：', json);
+        });
+      } else {
+        prompt('以下をコピーして保存してください：', json);
+      }
+    }
+
+    function importBackupText() {
+      const raw = prompt('保存していたバックアップテキストを貼り付けてください：');
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.logs) {
+          appData = parsed;
+          saveData();
+          refreshAllViews();
+          closeSettingsModal();
+          alert('データの復元が完了しました！');
+        } else {
+          alert('データ形式が正しくありません。');
+        }
+      } catch (e) {
+        alert('復元に失敗しました。');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      loadData();
+      const picker = document.getElementById('globalDatePicker');
+      if (picker) {
+        picker.value = currentDate;
+        picker.addEventListener('change', function(e) {
+          if (e.target.value) {
+            currentDate = e.target.value;
+            const parts = currentDate.split('-');
+            calendarViewYear = parseInt(parts[0], 10);
+            calendarViewMonth = parseInt(parts[1], 10) - 1;
+            refreshAllViews();
+          }
+        });
+      }
+      renderBodyPartButtons();
+      onSelectBodyPart('胸');
+      refreshAllViews();
+    });
+  </script>
+</body>
+</html>
